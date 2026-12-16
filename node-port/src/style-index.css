@@ -144,8 +144,8 @@ div > p {
 	border-radius: 10px;
 	border: 1px solid #222;
 	cursor:pointer;
-	font-size: 1.75rem;
-	line-height: .6;
+	font-size: 1.5rem;
+	line-height: 0.7;
 	text-align: center;
 }
 
@@ -157,7 +157,7 @@ div > p {
 .zoom-controls {
 	position: fixed;
 	left: 20px;
-	top: 200px;
+	top: 170px;
 	display: grid;
 	grid-template-columns: repeat(3, auto);
 	justify-items: center;
@@ -228,6 +228,23 @@ div > p {
 	box-shadow: 0 6px 14px rgba(0, 0, 0, .28);
 	position: relative;
 	z-index: 2;
+}
+/* a white glare that follows the pointer; index.js adds .glare and the
+   --glare-x/--glare-y position only for a mouse, and not at all when the
+   visitor asks for reduced motion, the same as the tilt */
+.man::after, .woman::after, .unknown::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%),
+		rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 60%);
+	opacity: 0;
+	transition: opacity 200ms ease-out;
+}
+.man.glare::after, .woman.glare::after, .unknown.glare::after {
+	opacity: 1;
 }
 /* relationship line and buttons in the info panel */
 .info .relation {
