@@ -229,6 +229,23 @@ div > p {
 	position: relative;
 	z-index: 2;
 }
+/* a white glare that follows the pointer; index.js adds .glare and the
+   --glare-x/--glare-y position only for a mouse, and not at all when the
+   visitor asks for reduced motion, the same as the tilt */
+.man::after, .woman::after, .unknown::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%),
+		rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 60%);
+	opacity: 0;
+	transition: opacity 200ms ease-out;
+}
+.man.glare::after, .woman.glare::after, .unknown.glare::after {
+	opacity: 1;
+}
 /* relationship line and buttons in the info panel */
 .info .relation {
 	font-style: italic;
