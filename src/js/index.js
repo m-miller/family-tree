@@ -421,6 +421,7 @@
 			if (!card) return;
 			card.style.transition = SETTLE;
 			card.style.transform = '';
+			card.classList.remove('glare');
 		}
 
 		graph.addEventListener('pointermove', function (event) {
@@ -451,6 +452,10 @@
 			card.style.transform = 'perspective(600px) rotateY(' + (acrossX * TILT).toFixed(2) + 'deg)'
 				+ ' rotateX(' + (-acrossY * TILT).toFixed(2) + 'deg)'
 				+ ' scale(' + LIFT + ')';
+				// a spot of light sits under the pointer
+			card.style.setProperty('--glare-x', ((acrossX + 1) * 50).toFixed(1) + '%');
+			card.style.setProperty('--glare-y', ((acrossY + 1) * 50).toFixed(1) + '%');
+			card.classList.add('glare');
 
 			// after the first frame, follow the pointer without lag
 			window.setTimeout(function () {
