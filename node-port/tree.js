@@ -86,7 +86,8 @@ function extraFor(person, marriage, spouseName, spouseId) {
 		married_place: marriage ? marriage.married_place : '',
 		married_city: marriage ? marriage.married_city : '',
 		married_state: marriage ? marriage.married_state : '',
-		married_source: marriage ? marriage.married_source : '',
+		married_source: marriage ? marriage.married_source : '',		
+		divorced: marriage ? Boolean(marriage.divorced) : false,
 		deathdate: person.death_date_text,
 		deathplace_name: person.deathplace_name,
 		death_address1: person.death_address1,
@@ -190,6 +191,7 @@ async function buildTreeJson(treeId) {
 			const spouse = node(m.spouse_id);
 			if (spouse === null) continue;   // already drawn; see loops
 			const entry = { spouse };
+			if (m.divorced) entry.divorced = true;
 			const kids = [];
 			for (const childId of children.get(m.id) || []) {
 				const child = node(childId);
