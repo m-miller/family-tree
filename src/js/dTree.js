@@ -134,7 +134,9 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
         .enter()
         .append('path')
         .attr('class', function(d) {
-
+            if (d.divorced) {
+              return opts.styles.divorced;
+            }
           return d.number > 0 ? opts.styles.nthMarriage : opts.styles.marriage;
         })
         .attr('d', _.bind(this._siblingLine, this));
@@ -479,6 +481,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
           linage: 'linage',
           marriage: 'marriage',
           nthMarriage: 'nthMarriage',
+          divorced: 'divorced',
           text: 'nodeText'
         }
       });
@@ -662,7 +665,8 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
             target: {
               id: spouse.id
             },
-            number: index
+            number: index,
+            divorced: !!marriage.divorced
           });
         });
       };

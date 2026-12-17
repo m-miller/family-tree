@@ -145,6 +145,7 @@
 			part(e.married_place, '<br />at: ') +
 			part(e.married_city, '<br />') +
 			part(e.married_state, ', ') +
+			(e.divorced ? '<br />Divorced' : '') +
 			part(e.married_source, '<br /><span class="source">Source: ', '</span>') +
 			(has(e.link) ? '<br /><a href="' + escapeHtml(e.link) + '.html">' + escapeHtml(e.link) + ' Family Tree</a>' : '') +
 			'<hr />' +

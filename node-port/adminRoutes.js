@@ -591,6 +591,7 @@ router.get('/', async (req, res, next) => {
 				married_city: post(req, 'married_city'),
 				married_state: post(req, 'married_state'),
 				married_source: post(req, 'married_source'),
+				divorced: Boolean(req.body.divorced),
 				married_lat: coordinate(req, 'married_lat'),
 				married_lng: coordinate(req, 'married_lng'),
 				spouse_id: spouseId

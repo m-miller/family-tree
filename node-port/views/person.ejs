@@ -259,6 +259,7 @@
 					<%- field('State', 'married_state', m.married_state) %>
 					<%- placeLookup('married_place,married_city,married_state', 'married_lat', 'married_lng', m.married_lat, m.married_lng) %>
 					<%- textarea('Source', 'married_source', m.married_source) %>
+					<label class="check"><input type="checkbox" name="divorced" value="1" <%= m.divorced ? 'checked' : '' %>> Divorced</label>
 				</div>
 				<div class="form-buttons">
 					<button type="submit">Save this marriage</button>
@@ -290,6 +291,7 @@
 					<%- field('State', 'married_state', '') %>
 					<%- placeLookup('married_place,married_city,married_state', 'married_lat', 'married_lng', '', '') %>
 					<%- textarea('Source', 'married_source', '') %>
+					<label class="check"><input type="checkbox" name="divorced" value="1"> Divorced</label>
 				</div>
 				<div class="form-buttons"><button type="submit">Add marriage</button></div>
 			</form>
