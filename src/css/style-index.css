@@ -57,6 +57,12 @@ h1 {
 	stroke-width: 1px;
 	stroke-dasharray: 3,3;
 }
+.divorced {
+	fill: none;
+	stroke: #c0392b;
+	stroke-width: 1px;
+	stroke-dasharray: 6,3;
+}
 
 .unknown {
 	background-color: hsl(210, 45%, 85%);
